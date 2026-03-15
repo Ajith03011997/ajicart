@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DealZone – Best Affiliate Deals</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/main.css">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="/" class="logo">Deal<span>Zone</span></a>
+    <div class="nav-search">
+      <input type="text" id="searchInput" placeholder="Search products…" autocomplete="off">
+      <button id="searchBtn">🔍</button>
+    </div>
+    <nav class="nav-links">
+      <a href="#products">Deals</a>
+      <a href="#newsletter">Alerts</a>
+    </nav>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🔥 New Deals Added Daily</div>
+    <h1 id="heroTitle">Discover Amazing Deals</h1>
+    <p id="heroSubtitle">Handpicked products with the best affiliate discounts across Tech, Fashion &amp; Fitness</p>
+    <div class="hero-cta">
+      <button onclick="scrollToProducts()" class="btn-primary">Browse Deals</button>
+      <button onclick="document.getElementById('newsletter').scrollIntoView({behavior:'smooth'})" class="btn-ghost">Get Alerts</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><span id="statProducts">0</span><small>Products</small></div>
+      <div class="stat"><span>50K+</span><small>Happy Shoppers</small></div>
+      <div class="stat"><span>₹2Cr+</span><small>Savings This Month</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER BAR -->
+<section class="filter-section" id="products">
+  <div class="container">
+    <div class="filter-row">
+      <div id="categoryTabs" class="category-tabs">
+        <button class="tab active" data-cat="All">All Deals</button>
+      </div>
+      <div class="sort-wrap">
+        <select id="sortSelect">
+          <option value="newest">Newest First</option>
+          <option value="rating">Top Rated</option>
+          <option value="discount">Best Discount</option>
+        </select>
+      </div>
+    </div>
+    <p id="resultsCount" class="results-count"></p>
+  </div>
+</section>
+
+<!-- PRODUCTS GRID -->
+<section class="products-section">
+  <div class="container">
+    <div id="productsGrid" class="products-grid"></div>
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <h3>No products found</h3>
+      <p>Try a different search term or category.</p>
+      <button onclick="resetFilters()" class="btn-primary">Clear Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="newsletter">
+  <div class="container">
+    <div class="newsletter-card">
+      <div class="nl-text">
+        <span class="nl-badge">📬 Stay Updated</span>
+        <h2>Get the Best Deals First</h2>
+        <p>Join 50,000+ deal hunters. No spam, only real savings.</p>
+      </div>
+      <div class="nl-form">
+        <input type="email" id="emailInput" placeholder="your@email.com">
+        <button id="subscribeBtn" onclick="subscribe()">Subscribe Free</button>
+        <p id="subscribeMsg" class="subscribe-msg"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="/" class="logo">Deal<span>Zone</span></a>
+        <p>Your trusted source for handpicked affiliate deals across top categories.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Categories</h4>
+        <ul id="footerCats"></ul>
+      </div>
+      <div class="footer-links">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Affiliate Disclosure</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 DealZone. Affiliate links may earn us a commission at no extra cost to you.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- PRODUCT MODAL -->
+<div id="productModal" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<script src="/js/main.js"></script>
+</body>
+</html>

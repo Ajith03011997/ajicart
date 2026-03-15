@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel – DealZone</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/admin.css">
+</head>
+<body>
+
+<!-- ── SIDEBAR ── -->
+<aside class="sidebar">
+  <div class="sidebar-logo">Deal<span>Zone</span><small>Admin</small></div>
+  <nav class="sidebar-nav">
+    <button class="nav-item active" data-tab="dashboard">📊 Dashboard</button>
+    <button class="nav-item" data-tab="products">📦 Products</button>
+    <button class="nav-item" data-tab="add-product">➕ Add Product</button>
+    <button class="nav-item" data-tab="subscribers">📬 Subscribers</button>
+    <button class="nav-item" data-tab="settings">⚙️ Settings</button>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/" target="_blank" class="view-site-btn">🌐 View Site</a>
+    <button id="logoutBtn" onclick="logout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- ── MAIN CONTENT ── -->
+<main class="admin-main">
+
+  <!-- AUTH WALL -->
+  <div id="authWall" class="auth-wall">
+    <div class="auth-card">
+      <div class="auth-logo">Deal<span>Zone</span></div>
+      <h2>Admin Login</h2>
+      <p>Enter your password to access the admin panel</p>
+      <input type="password" id="loginPassword" placeholder="Password" onkeydown="if(event.key==='Enter') login()">
+      <button onclick="login()" class="btn-primary full-width">Login →</button>
+      <p id="loginError" class="error-msg"></p>
+      <small>Default password: <code>admin123</code></small>
+    </div>
+  </div>
+
+  <!-- DASHBOARD TAB -->
+  <div id="tab-dashboard" class="tab-content active">
+    <div class="page-header">
+      <h1>Dashboard</h1>
+      <p>Overview of your affiliate store</p>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-card blue">
+        <div class="stat-icon">📦</div>
+        <div class="stat-info"><span id="statTotal">0</span><small>Total Products</small></div>
+      </div>
+      <div class="stat-card green">
+        <div class="stat-icon">⭐</div>
+        <div class="stat-info"><span id="statFeatured">0</span><small>Featured</small></div>
+      </div>
+      <div class="stat-card orange">
+        <div class="stat-icon">👆</div>
+        <div class="stat-info"><span id="statClicks">0</span><small>Total Clicks</small></div>
+      </div>
+      <div class="stat-card purple">
+        <div class="stat-icon">📬</div>
+        <div class="stat-info"><span id="statSubs">0</span><small>Subscribers</small></div>
+      </div>
+    </div>
+    <div class="recent-section">
+      <h3>Recent Products</h3>
+      <div id="recentProducts" class="recent-list"></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS TAB -->
+  <div id="tab-products" class="tab-content">
+    <div class="page-header">
+      <h1>All Products</h1>
+      <button class="btn-primary" onclick="switchTab('add-product')">+ Add New</button>
+    </div>
+    <div class="admin-search-bar">
+      <input type="text" id="adminSearch" placeholder="Search products…" oninput="filterAdminProducts()">
+    </div>
+    <div id="adminProductsList" class="admin-products-list"></div>
+  </div>
+
+  <!-- ADD PRODUCT TAB -->
+  <div id="tab-add-product" class="tab-content">
+    <div class="page-header">
+      <h1 id="formTitle">Add New Product</h1>
+    </div>
+    <div class="form-card">
+      <input type="hidden" id="editingId">
+      <div class="form-grid">
+        <div class="form-group full">
+          <label>Product Name *</label>
+          <input type="text" id="f_name" placeholder="e.g. Sony WH-1000XM5 Headphones">
+        </div>
+        <div class="form-group">
+          <label>Category *</label>
+          <select id="f_category">
+            <option value="">Select Category</option>
+            <option>Tech & Gadgets</option>
+            <option>Fashion & Lifestyle</option>
+            <option>Health & Fitness</option>
+            <option>Home & Kitchen</option>
+            <option>Beauty & Skincare</option>
+            <option>Books & Education</option>
+            <option>Sports & Outdoors</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Badge (optional)</label>
+          <select id="f_badge">
+            <option value="">No Badge</option>
+            <option>Best Seller</option>
+            <option>Trending</option>
+            <option>Hot Deal</option>
+            <option>Top Rated</option>
+            <option>New</option>
+            <option>Limited Time</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Sale Price *</label>
+          <input type="text" id="f_price" placeholder="₹29,990">
+        </div>
+        <div class="form-group">
+          <label>Original Price</label>
+          <input type="text" id="f_originalPrice" placeholder="₹34,990">
+        </div>
+        <div class="form-group">
+          <label>Discount Label</label>
+          <input type="text" id="f_discount" placeholder="14% OFF">
+        </div>
+        <div class="form-group">
+          <label>Rating (0–5)</label>
+          <input type="number" id="f_rating" min="0" max="5" step="0.1" placeholder="4.8">
+        </div>
+        <div class="form-group">
+          <label>Number of Reviews</label>
+          <input type="number" id="f_reviews" placeholder="2847">
+        </div>
+        <div class="form-group full">
+          <label>Affiliate Link *</label>
+          <input type="url" id="f_affiliateLink" placeholder="https://amzn.to/your-affiliate-link">
+        </div>
+        <div class="form-group full">
+          <label>Description *</label>
+          <textarea id="f_description" rows="3" placeholder="Describe the product benefits…"></textarea>
+        </div>
+        <div class="form-group full">
+          <label>Product Image</label>
+          <div class="image-upload-area" id="imageUploadArea">
+            <div class="upload-option">
+              <label for="f_imageFile" class="upload-btn">📁 Upload Image</label>
+              <input type="file" id="f_imageFile" accept="image/*" onchange="previewImage(this)">
+            </div>
+            <span class="or-divider">or</span>
+            <div class="upload-option">
+              <input type="url" id="f_imageUrl" placeholder="Paste image URL…" oninput="previewUrl(this)">
+            </div>
+          </div>
+          <div id="imagePreview" class="image-preview"></div>
+        </div>
+        <div class="form-group">
+          <label class="checkbox-label">
+            <input type="checkbox" id="f_featured">
+            <span>⭐ Feature on Homepage</span>
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button id="cancelEditBtn" class="btn-ghost" onclick="cancelEdit()" style="display:none">Cancel</button>
+        <button onclick="saveProduct()" class="btn-primary" id="saveBtn">Save Product</button>
+      </div>
+      <p id="formMsg" class="form-msg"></p>
+    </div>
+  </div>
+
+  <!-- SUBSCRIBERS TAB -->
+  <div id="tab-subscribers" class="tab-content">
+    <div class="page-header">
+      <h1>Subscribers</h1>
+      <button class="btn-ghost" onclick="copyEmails()">📋 Copy All Emails</button>
+    </div>
+    <div id="subscribersList" class="subscribers-list"></div>
+  </div>
+
+  <!-- SETTINGS TAB -->
+  <div id="tab-settings" class="tab-content">
+    <div class="page-header"><h1>Site Settings</h1></div>
+    <div class="form-card">
+      <h3>Appearance</h3>
+      <div class="form-group">
+        <label>Site Name</label>
+        <input type="text" id="s_siteName">
+      </div>
+      <div class="form-group">
+        <label>Tagline</label>
+        <input type="text" id="s_tagline">
+      </div>
+      <div class="form-group">
+        <label>Hero Title</label>
+        <input type="text" id="s_heroTitle">
+      </div>
+      <div class="form-group">
+        <label>Hero Subtitle</label>
+        <textarea id="s_heroSubtitle" rows="2"></textarea>
+      </div>
+      <button onclick="saveSettings()" class="btn-primary">Save Settings</button>
+      <p id="settingsMsg" class="form-msg"></p>
+
+      <hr style="margin:2rem 0; border-color: var(--border)">
+
+      <h3>Change Password</h3>
+      <div class="form-group">
+        <label>Current Password</label>
+        <input type="password" id="s_currentPwd" placeholder="Current password">
+      </div>
+      <div class="form-group">
+        <label>New Password</label>
+        <input type="password" id="s_newPwd" placeholder="New password (min 6 chars)">
+      </div>
+      <button onclick="changePassword()" class="btn-primary">Update Password</button>
+      <p id="pwdMsg" class="form-msg"></p>
+    </div>
+  </div>
+
+</main>
+
+<script src="/js/admin.js"></script>
+</body>
+</html>
